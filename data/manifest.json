@@ -1,11 +1,6 @@
 {
   "acquired_on": "2026-11-20",
   "statistics": {
-    "abcd": {
-      "train": 8034,
-      "dev": 1004,
-      "test": 1004
-    },
     "olist": {
       "olist_customers_dataset.csv": 99441,
       "olist_order_items_dataset.csv": 112650,
@@ -47,30 +42,6 @@
     }
   },
   "files": {
-    "data/raw/abcd/LICENSE": {
-      "sha256": "3ab7e179a7f13027b7bc64293541f0e9beacca3701cade67fb8fce78c2d9317b",
-      "bytes": 1071
-    },
-    "data/raw/abcd/abcd_v1.1.json.gz": {
-      "sha256": "2bdf53ac359543dcdc38d55bc6513e78df120363f8f44870716e909f4606de15",
-      "bytes": 36985084
-    },
-    "data/raw/abcd/guidelines.json": {
-      "sha256": "9264557941df24fe075138a632a2345172971573124a354ccb2ceee2a12e4c2a",
-      "bytes": 95293
-    },
-    "data/raw/abcd/kb.json": {
-      "sha256": "7b1cdb1002e3353451f9a3c3f389f1eabd8ae5d46c1d76f567c71819711f3857",
-      "bytes": 5186
-    },
-    "data/raw/abcd/ontology.json": {
-      "sha256": "2e1c1d763518ba084ada7f7bc8b54f0b489c81da3b170875cf9340891e06524c",
-      "bytes": 5770
-    },
-    "data/raw/abcd/utterances.json.gz": {
-      "sha256": "b7a971ea28b8d9a123eefa0bbfda046e1a0e05a0f4e76b88855ba11f04b11770",
-      "bytes": 1243018
-    },
     "data/raw/olist/olist_customers_dataset.csv.gz": {
       "sha256": "6d74f696813857c2c56a891787621e595b0fb46fdbc14db9e27a9bc4e3540c7d",
       "bytes": 4787091
@@ -115,10 +86,5 @@
       "sha256": "6d1326edd404ca280cc965f3af458838b633cf362e4be506145f156e8cfbbd40",
       "bytes": 467024
     }
-  },
-  "amazon": {
-    "status": "not_redistributed",
-    "reason": "No explicit data redistribution license from publisher",
-    "source": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"
   }
 }

@@ -1,5 +1,12 @@
 # Fiche de suivi des projets agents IA
 
+> **Note du 4 décembre 2026 — périmètre actuel : Olist et Twitter uniquement.**
+> Cette fiche conserve le cadrage initial du 20 novembre à titre historique.
+> Les sources supplémentaires envisagées ci-dessous ne font plus partie du MVP.
+> La référence actuelle pour les données est le [descriptif des deux datasets](../data/README.md).
+> Un agent de gestion des réclamations a également été retenu dans le périmètre ;
+> son implémentation et les règles de traitement restent à réaliser.
+
 PFA • EMSI Casablanca • 5IA Data G3 • Présentation de l’avancement et plan de correction
 
 Groupe : **5IA Data G3 — trinôme**   Projet n° : **43**   Date : **20 novembre 2026**

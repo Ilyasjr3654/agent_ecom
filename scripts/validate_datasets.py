@@ -10,6 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     m = json.loads((ROOT / "data/manifest.json").read_text())
+    assert set(m["statistics"]) == {"olist", "twitter"}, "Unexpected dataset"
+    lock = json.loads((ROOT / "data/sources.lock.json").read_text())
+    assert set(lock) == {"olist.zip", "twitter.zip"}, "Unexpected source"
+    expected = {"data/raw/olist/" + name + ".gz" for name in m["statistics"]["olist"]}
+    expected.update("data/processed/twitter/" + split + ".jsonl.gz"
+                    for split in m["statistics"]["twitter"]["splits"])
+    assert set(m["files"]) == expected, "Manifest file set mismatch"
     for name, spec in m["files"].items():
         p = ROOT / name
         assert p.stat().st_size == spec["bytes"], name
@@ -31,15 +38,7 @@ def main():
         assert not seen_threads.intersection(threads), "Conversation split leakage"
         seen_threads.update(threads)
         assert count == expected["tweets"] and len(threads) == expected["threads"]
-    with gzip.open(ROOT / "data/raw/abcd/abcd_v1.1.json.gz", "rt", encoding="utf-8") as f:
-        abcd = json.load(f)
-    seen = set()
-    for split, rows in abcd.items():
-        ids = {r["convo_id"] for r in rows}
-        assert len(ids) == len(rows) == m["statistics"]["abcd"][split]
-        assert not seen.intersection(ids), "ABCD split leakage"
-        seen.update(ids)
-    print(f"OK: {len(m['files'])} files verified; Olist counts; ABCD and Twitter split isolation.")
+    print(f"OK: {len(m['files'])} files verified; Olist counts; Twitter split isolation.")
 
 
 if __name__ == "__main__":

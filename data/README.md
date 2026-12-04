@@ -4,26 +4,16 @@ Acquisition initiale : 20 novembre 2026. Les empreintes et versions des fichiers
 sources sont figées dans `sources.lock.json`. `manifest.json` inventorie les
 fichiers produits, leurs tailles, leurs empreintes SHA-256 et les effectifs vérifiés.
 
-## ABCD
+## Périmètre retenu le 4 décembre 2026
 
-`raw/abcd/abcd_v1.1.json.gz` : jeu complet officiel, inchangé, avec les splits
-`train` (8 034), `dev` (1 004) et `test` (1 004). Chaque conversation possède un
-`convo_id`, un `scenario`, une conversation `original` et sa version `delexed`.
+Deux sources sont retenues : Olist comme base métier et Twitter comme corpus de
+conversations. Les identités des deux sources ne sont pas reliées. Les avis Olist
+sont associés aux commandes mais ne sont pas des tickets de support.
 
-`guidelines.json`, `kb.json`, `ontology.json` et `utterances.json.gz` complètent
-les dialogues. La dernière table sert à résoudre les identifiants de réponses
-candidates. Les coordonnées dans les scénarios sont celles de clients fictifs
-du protocole de collecte, pas celles de clients de la boutique du projet.
-
-```python
-import gzip, json
-with gzip.open('data/raw/abcd/abcd_v1.1.json.gz', 'rt', encoding='utf-8') as f:
-    abcd = json.load(f)
-print(len(abcd['train']))
-```
-
-Conserver les splits officiels. Ne pas indexer les réponses attendues du test
-dans le RAG. Le corpus sert de référence ; aucun fine-tuning n'a encore été exécuté.
+L'agent de réclamations prévu consultera les commandes autorisées et créera ses
+propres tickets dans l'application. Ces futurs tickets ne seront pas présentés
+comme un historique de réclamations contenu dans les datasets. Les politiques
+métier et l'annotation des demandes restent à préparer.
 
 ## Olist
 
@@ -84,31 +74,11 @@ constitue pas une garantie d'anonymisation exhaustive.
 
 L'absence de chevauchement des fils est vérifiée, mais les quasi-doublons
 sémantiques et les éventuelles données personnelles restantes devront être
-revus avant l'entraînement. Les labels suivi/retour/produit restent à annoter.
-
-## Amazon — fichiers locaux uniquement
-
-La fiche éditeur ne donne pas de licence explicite de redistribution des textes.
-Le dépôt fournit donc un téléchargeur vers les fichiers officiels Hugging Face,
-et ne republie pas les fiches ou avis. Voir `LICENSES.md`.
-
-```bash
-python scripts/download_amazon.py --metadata-only
-# Pour ajouter également les avis All_Beauty :
-python scripts/download_amazon.py
-```
-
-Les JSONL sont enregistrés dans `data/local/amazon/` (ignoré par Git), avec le
-commit Hugging Face résolu et leurs empreintes. Les fichiers peuvent être
-volumineux. Joindre `meta_All_Beauty.jsonl` et `All_Beauty.jsonl` sur `parent_asin`,
-puis limiter l'index initial à environ 1 000 produits. Les avis sont des opinions,
-pas des caractéristiques produit garanties. Le téléchargement Amazon complet
-n'a pas été exécuté lors de la préparation de ce pack.
+revus avant l'entraînement. Les intentions et catégories de réclamation restent à annoter.
 
 ## Reproductibilité et vérifications
 
-Python 3.11+ suffit. Le téléchargement initial représente environ 265 Mo, hors
-Amazon. Prévoir environ 2 Go de RAM pour la préparation du graphe Twitter.
+Python 3.11+ suffit. Le téléchargement initial représente environ 222 Mo. Prévoir environ 2 Go de RAM pour la préparation du graphe Twitter.
 
 ```bash
 python scripts/prepare_datasets.py
@@ -122,5 +92,5 @@ committer de clé Kaggle. Toute empreinte différente interrompt l'import.
 
 Contrôles : SHA-256 des sources et résultats, comptages des tables, références
 commandes/clients/produits Olist pendant la préparation, absence de conversation
-commune entre splits ABCD et Twitter, absence de tweet dupliqué dans les splits.
+commune entre splits Twitter, absence de tweet dupliqué dans les splits.
 Ces contrôles ne mesurent pas encore la qualité d'un modèle.

@@ -46,20 +46,6 @@ def acquire(cache):
             raise ValueError(f"Cached source checksum mismatch: {name}")
 
 
-def prepare_abcd(cache):
-    out = ROOT / "data/raw/abcd"
-    out.mkdir(parents=True, exist_ok=True)
-    for name in ("abcd_v1.1.json.gz", "guidelines.json", "kb.json", "ontology.json"):
-        shutil.copyfile(cache / name, out / name)
-    gzip_bytes(out / "utterances.json.gz", (cache / "utterances.json").read_bytes())
-    shutil.copyfile(cache / "ABCD_LICENSE", out / "LICENSE")
-    with gzip.open(out / "abcd_v1.1.json.gz", "rt", encoding="utf-8") as f:
-        data = json.load(f)
-    ids = [set(c["convo_id"] for c in rows) for rows in data.values()]
-    assert sum(map(len, ids)) == len(set.union(*ids)), "ABCD split overlap"
-    return {s: len(rows) for s, rows in data.items()}
-
-
 def prepare_olist(cache):
     # All relational tables, excluding the large optional geolocation table.
     counts, ids = {}, {}
@@ -161,16 +147,15 @@ def main():
     if args.twitter_threads <= 0:
         parser.error("--twitter-threads must be positive")
     acquire(args.cache)
-    stats = {"abcd": prepare_abcd(args.cache), "olist": prepare_olist(args.cache),
+    stats = {"olist": prepare_olist(args.cache),
              "twitter": prepare_twitter(args.cache, args.twitter_threads)}
     files = {}
-    for directory in (ROOT / "data/raw", ROOT / "data/processed"):
+    for directory in (ROOT / "data/raw/olist", ROOT / "data/processed/twitter"):
         for p in sorted(directory.rglob("*")):
             if p.is_file():
                 assert p.stat().st_size < 95_000_000, f"Too large for Git: {p}"
                 files[str(p.relative_to(ROOT))] = {"sha256": sha(p), "bytes": p.stat().st_size}
-    manifest = {"acquired_on": "2026-11-20", "statistics": stats, "files": files,
-                "amazon": {"status": "not_redistributed", "reason": "No explicit data redistribution license from publisher", "source": "https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023"}}
+    manifest = {"acquired_on": "2026-11-20", "statistics": stats, "files": files}
     (ROOT / "data/manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(stats, indent=2), flush=True)
 
