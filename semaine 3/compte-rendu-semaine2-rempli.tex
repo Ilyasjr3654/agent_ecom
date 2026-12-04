@@ -1,0 +1,290 @@
+% !TEX program = pdflatex
+% ======================================================================
+%  PFA : compte rendu d'avancement, fin de la semaine 2 (livrable L2)
+%  Module : Développement et déploiement d'applications intelligentes
+%
+%  MODE D'EMPLOI
+%  1. Renseignez le bloc « Informations de l'équipe » ci-dessous.
+%  2. Remplacez chaque zone \zone{...} par votre réponse.
+%  3. Cochez une case en remplaçant \case par \coche.
+%  4. Passez \consignesfalse à \consignesfalse avant de rendre le document.
+%  5. Compilez avec pdflatex (deux passes) et déposez le PDF dans le dépôt :
+%     docs/compte-rendu-semaine2.pdf
+% ======================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Le français est chargé s'il est installé (Overleaf, TeX Live complet).
+\IfFileExists{french.ldf}{%
+  \usepackage[french]{babel}\frenchsetup{StandardLists=true}}{}
+\usepackage[margin=2cm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage{array,tabularx,booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------------
+%  Informations de l'équipe (À REMPLIR)
+% ---------------------------------------------------------------------
+\newcommand{\NomCourt}{Agent Ecom}
+\newcommand{\NumProjet}{43}
+\newcommand{\IntituleProjet}{Système multi-agents de support client e-commerce}
+\newcommand{\Depot}{https://github.com/Ilyasjr3654/agent_ecom}
+\newcommand{\CommitRef}{\texttt{9d31eaf} (04/12/2026), sans tag L2}
+\newcommand{\DateRemise}{04/12/2026 (rédaction)}
+\newcommand{\Coordinateur}{À confirmer par le trinôme}
+
+% Affichage des consignes : \consignesfalse avant de rendre le document
+\newif\ifconsignes
+\consignesfalse
+
+% ---------------------------------------------------------------------
+%  Mise en forme
+% ---------------------------------------------------------------------
+\definecolor{encre}{HTML}{12343B}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{fond}{HTML}{EAF3F2}
+\definecolor{aremplir}{HTML}{B45309}
+
+\newcommand{\zone}[1]{\textcolor{aremplir}{\itshape #1}}
+\newcommand{\case}{$\square$}
+\newcommand{\coche}{$\boxtimes$}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+
+\titleformat{\section}{\large\bfseries\color{encre}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{encre} PFA, compte rendu d'avancement, semaine 2}
+\fancyhead[R]{\small\color{encre}\NomCourt}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{consigne}{colback=fond,colframe=fond,boxrule=0pt,arc=2mm,
+  left=3mm,right=3mm,top=2mm,bottom=2mm,fontupper=\small}
+
+\hypersetup{pdftitle={PFA, compte rendu d'avancement, semaine 2},pdfauthor={\NomCourt}}
+
+% ======================================================================
+
+\newcommand{\preuve}[2]{\href{#1}{\textcolor{accent}{#2}}}
+\newcommand{\refcommit}{\preuve{https://github.com/Ilyasjr3654/agent_ecom/commit/9d31eaf6d930e3443d2eee7c40faa901555f503b}{C1 : 9d31eaf}}
+\newcommand{\refci}{\preuve{https://github.com/Ilyasjr3654/agent_ecom/actions/runs/47245414924}{CI1 : réussie}}
+\newcommand{\refdata}{\preuve{https://github.com/Ilyasjr3654/agent_ecom/blob/9d31eaf6d930e3443d2eee7c40faa901555f503b/data/manifest.json}{D1 : manifeste}}
+\newcommand{\refscript}{\preuve{https://github.com/Ilyasjr3654/agent_ecom/blob/9d31eaf6d930e3443d2eee7c40faa901555f503b/scripts/validate_datasets.py}{V1 : validation}}
+\newcommand{\reftree}{\preuve{https://github.com/Ilyasjr3654/agent_ecom/tree/9d31eaf6d930e3443d2eee7c40faa901555f503b}{R1 : dépôt}}
+\newcommand{\MembreA}{Kharroubi Ilyas}
+\newcommand{\MembreB}{Ilyas Loulidi}
+\newcommand{\MembreC}{Ziad Serray}
+\begin{document}
+\begin{center}
+{\small\color{accent}\bfseries Développement et déploiement d'applications intelligentes}\\[3pt]
+{\Large\bfseries\color{encre} Compte rendu d'avancement du PFA}\\[3pt]
+{\normalsize Fin de la semaine 2 : livrable L2, MVP mesuré}
+\end{center}
+\begin{consigne}
+\textbf{Version à relire par l'équipe.} État établi à partir du dépôt au 4 décembre 2026.
+Les éléments non démontrés sont signalés. Répartition individuelle, coordinateur et signatures restent à confirmer.
+\end{consigne}
+\section{Identification}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{4.1cm}L@{}}
+\toprule
+Projet & \NumProjet{} : \IntituleProjet\\
+Nom court & \NomCourt\\
+Dépôt GitHub & \url{\Depot}\\
+Version de référence & \CommitRef{} ; \refcommit\\
+Coordinateur & \Coordinateur\\
+Date & \DateRemise\\
+\bottomrule
+\end{tabularx}\par
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{3.3cm}P{5.4cm}@{}}
+\toprule
+\textbf{Membre} & \textbf{Compte GitHub} & \textbf{Rôle proposé, à confirmer}\\
+\midrule
+\MembreA & À confirmer & Données, base relationnelle et outils métier\\
+\MembreB & \texttt{Ilyasjr3654} & Orchestration, routage et réclamations\\
+\MembreC & À confirmer & API, interface, tests et déploiement\\
+\bottomrule
+\end{tabularx}\par
+\section{Synthèse de l'avancement}
+\mbox{\case~en avance}\quad\mbox{\case~conforme}\quad\mbox{\coche~retard rattrapable*}\quad\mbox{\case~retard critique}
+
+La préparation des données et leur validation fonctionnent ; la CI d'import est verte.
+Le périmètre est limité à Olist et Twitter, avec un agent de réclamations prévu.
+L'API, les agents et la démonstration métier ne sont pas encore présents dans le dépôt.
+Le jeu de 20 cas et les scores métier restent à produire.
+\textit{*Rattrapage à confirmer avec l'enseignant selon le temps restant.} Preuves : \refcommit, \refci, \reftree.
+\section{Rappel du périmètre validé}
+\textbf{Scénario principal visé :} le client signale une commande non reçue ; le système vérifie son accès, consulte le statut et crée une réclamation liée à la commande.
+
+\textbf{Scénario dégradé visé :} identifiant absent ou inconnu : demander une précision ; accès non autorisé : ne pas divulguer les données ; cas complexe : transfert humain.
+
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{0.5cm}LP{2.1cm}P{2.35cm}P{2.3cm}@{}}
+\toprule
+\textbf{N\textsuperscript{o}} & \textbf{Fonctionnalité} & \textbf{Resp.*} & \textbf{État} & \textbf{Preuve}\\
+\midrule
+1 & Acquisition et validation des deux datasets & \MembreA & Fait & \refcommit, \refci\\
+2 & Consultation d'une commande autorisée & \MembreA & Non démontré & Absent de R1\\
+3 & Routage et gestion des réclamations & \MembreB & Spécifié, non codé & README de R1\\
+4 & API, transfert humain et interface & \MembreC & Non démontré & Absent de R1\\
+\bottomrule
+\end{tabularx}\par
+{\small *Répartition proposée, sans attribution de contributions déjà réalisées.}
+
+\textbf{Changement de périmètre :} \case~non\quad\case~approbation pédagogique reçue\quad\coche~demande à valider.
+Choix du groupe : deux sources réelles et prise en charge des réclamations ; validation pédagogique non documentée.
+\newpage
+\section{Contenu du livrable L2}
+{\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{0.65cm}P{0.85cm}P{0.85cm}P{5.1cm}@{}}
+\toprule
+\textbf{Élément attendu} & \textbf{Fait} & \textbf{Part.} & \textbf{Non fait} & \textbf{Preuve ou manque constaté}\\
+\midrule
+Scénario principal complet, sans simulation sur le chemin principal & \case & \case & \coche & Aucun parcours métier exécutable dans R1.\\
+Deux outils réels appelés par l'agent & \case & \case & \coche & Les scripts de données ne sont pas des outils appelés par un agent.\\
+Garde-fous actifs : abstention, escalade, validation humaine & \case & \case & \coche & Exigences documentées ; implémentation absente de R1.\\
+FastAPI : \texttt{/health} et endpoint métier & \case & \case & \coche & Aucun module API dans R1.\\
+Tests \texttt{pytest} qui passent & \case & \case & \coche & Script de validation exécuté ; aucune suite pytest publiée.\\
+CI verte sur la branche principale & \coche & \case & \case & \refci{} : import et contrôle des données uniquement.\\
+\texttt{Dockerfile} qui se construit & \case & \case & \coche & Aucun Dockerfile dans R1.\\
+Jeu de test de 20 cas & \case & \case & \coche & Aucun jeu métier annoté publié.\\
+Premier score sur le jeu de test & \case & \case & \coche & Non mesuré (section 6).\\
+Trois échecs analysés & \case & \case & \coche & Aucune exécution métier ; risques à tester en section 7.\\
+\bottomrule
+\end{tabularx}\par}
+\section{Démonstration reproductible}
+\textbf{Démonstration actuellement disponible : validation des données.}
+Elle ne constitue pas encore une démonstration du système multi-agents.
+Python 3.11 ou supérieur est nécessaire ; aucune dépendance Python externe.
+\begin{tcolorbox}[colback=white,colframe=encre!40,boxrule=0.4pt,arc=1mm,fontupper=\small\ttfamily]
+git clone https://github.com/Ilyasjr3654/agent\_ecom.git\\
+cd agent\_ecom\\
+git checkout 9d31eaf6d930e3443d2eee7c40faa901555f503b\\
+python scripts/validate\_datasets.py
+\end{tcolorbox}
+\textbf{Exemple réel exécuté sur les fichiers du dépôt :}
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{3.6cm}L@{}}
+\toprule
+Entrée & Les 11 fichiers compressés Olist/Twitter, le manifeste et les sources figées.\\
+Résultat obtenu & 11 fichiers validés : empreintes et tailles conformes ; effectifs Olist vérifiés ; aucun chevauchement des fils Twitter entre splits.\\
+Outils appelés & Script Python \texttt{validate\_datasets.py}. Aucun appel par un agent.\\
+Durée de réponse métier & Non mesurée : aucun agent métier exécuté.\\
+Preuves & \refscript{} ; \refdata{} ; \refci.\\
+\bottomrule
+\end{tabularx}\par
+\medskip
+\textbf{Limites des données :} les clients Twitter ne sont pas liés aux clients Olist.
+Les avis Olist sont liés aux commandes mais ne constituent pas des tickets historiques.
+Les tickets de réclamation seront créés par l'application lors de son utilisation.
+Les politiques de retour restent à définir ; aucun remboursement réel n'est intégré.
+
+\textbf{Accès aux preuves :} les références C1, CI1, D1, V1 et R1 de ce document sont des liens cliquables vers le commit, la CI, le manifeste, le validateur et l'arborescence contrôlée.
+\newpage
+\section{Résultats mesurés}\label{sec:resultats}
+\textbf{Résultats disponibles : données uniquement, aucune performance du système multi-agents.}
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{2.0cm}P{3.1cm}P{4.0cm}@{}}
+\toprule
+\textbf{Indicateur} & \textbf{Cible} & \textbf{Mesuré} & \textbf{Méthode / preuve}\\
+\midrule
+Fichiers intègres & Tous les fichiers & 11 sur 11 & Empreintes SHA-256, tailles ; V1 et CI1.\\
+Commandes Olist disponibles & Référence source & 99\,441 & Comptage CSV ; D1 et V1.\\
+Corpus Twitter & 10\,000 fils retenus & 10\,000 fils ; 41\,601 tweets & D1 ; splits 7\,000 / 1\,500 / 1\,500 fils.\\
+Fils communs entre splits Twitter & 0 & 0 & Contrôle des identifiants par V1.\\
+Réussite des scénarios métier & Seuil à fixer & Non mesurée & Jeu de 20 cas à construire.\\
+Latence et coût par demande & À fixer & Non mesurés & Aucun appel LLM instrumenté.\\
+\bottomrule
+\end{tabularx}\par
+\textbf{Jeu de test métier :} 0 cas publiés sur les 20 attendus ; cas hors périmètre non définis.
+\textbf{Cas réussis :} non mesurés. Les splits Twitter ne remplacent pas un jeu de test métier annoté.
+\section{Analyse de trois échecs}\label{sec:echecs}
+\textbf{Aucun échec métier observé à analyser à ce stade.} Les trois lignes suivantes sont des cas à exécuter, et non des résultats obtenus.
+{\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{2.65cm}P{2.7cm}P{1.8cm}LL@{}}
+\toprule
+\textbf{Cas prévu} & \textbf{Attendu} & \textbf{Obtenu} & \textbf{Risque à vérifier} & \textbf{Correction prévue}\\
+\midrule
+Commande inexistante & Précision ou abstention & Non exécuté & Invention d'un statut & Réponse structurée \texttt{introuvable}.\\
+Commande d'un autre client & Refus sans divulgation & Non exécuté & Contrôle d'accès absent & Vérifier côté serveur le lien session/client.\\
+Réclamation envoyée deux fois & Un seul ticket pour la même requête & Non exécuté & Créations en double & Clé d'idempotence et test de répétition.\\
+\bottomrule
+\end{tabularx}\par}
+\section{Prévu, réalisé, écarts}\label{sec:ecarts}
+\par\noindent\begin{tabularx}{\linewidth}{@{}LLL@{}}
+\toprule
+\textbf{Prévu pour L2} & \textbf{Réalisé} & \textbf{Écart / cause documentée}\\
+\midrule
+Données exploitables & Deux sources préparées et contrôlées & Objectif technique atteint ; annotation à faire.\\
+Scénario et deux outils réels & Périmètre décrit & Implémentation non publiée ; cause détaillée à confirmer.\\
+API et conteneur & Aucun fichier correspondant & Livraison L2 incomplète.\\
+20 cas, score et échecs & Contrôles de données seulement & Évaluation métier non réalisée.\\
+\bottomrule
+\end{tabularx}\par
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{1.6cm}L@{}}
+\toprule
+\textbf{Difficulté / risque} & \textbf{Gravité} & \textbf{Parade appliquée ou prévue}\\
+\midrule
+Sources initiales non reliées & Moyenne & Périmètre réduit à Olist et Twitter ; aucune jointure artificielle.\\
+MVP non démontré à L2 & Forte & Plan de rattrapage à valider ; priorité à un parcours, sans extension.\\
+\bottomrule
+\end{tabularx}\par
+\newpage
+\section{Contribution de chaque membre}
+\textbf{Répartition individuelle à confirmer.} L'historique public ne suffit pas à établir le temps passé ni la contribution personnelle de chaque membre.
+\par\noindent\begin{tabularx}{\linewidth}{@{}P{3.1cm}LP{3.1cm}P{1.6cm}@{}}
+\toprule
+\textbf{Membre} & \textbf{Travail réalisé cette semaine} & \textbf{Commits / PR} & \textbf{Part}\\
+\midrule
+\MembreA & À confirmer par le membre. & Attribution à confirmer. & Non établie\\
+\MembreB & À confirmer par le membre. & Attribution à confirmer. & Non établie\\
+\MembreC & À confirmer par le membre. & Attribution à confirmer. & Non établie\\
+\bottomrule
+\end{tabularx}\par
+\textbf{Traçabilité disponible :} C1 est publié sous le compte \texttt{Ilyasjr3654} ; l'import initial des données a été committé par \texttt{github-actions[bot]}.
+La préparation et les modifications du dépôt ont bénéficié d'une assistance IA.
+Ces traces ne prouvent pas une répartition égale ni une contribution individuelle autonome.
+
+\textbf{Fonctionnement de l'équipe :} le périmètre Olist/Twitter et l'agent réclamations ont été définis dans les échanges de cadrage. Réunions et revues entre membres : non documentées dans les éléments disponibles.
+\section{Plan de la semaine 3}\label{sec:plan}
+\textbf{Proposition de rattrapage à valider.} Le modèle prévoit une semaine 3 consacrée aux mesures et corrections. Le MVP étant incomplet, les tâches ci-dessous récupèrent le retard L2 ; elles ne sont pas présentées comme un planning approuvé.
+{\small
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{2.05cm}P{1.9cm}L@{}}
+\toprule
+\textbf{Tâche prioritaire} & \textbf{Resp.*} & \textbf{Échéance*} & \textbf{Critère de terminé}\\
+\midrule
+Charger Olist ; outils de consultation et contrôle d'accès & \MembreA & 05/12/2026 & Commande autorisée consultable ; commande étrangère refusée.\\
+Relier suivi et création de réclamation au parcours agent & \MembreB & 06/12/2026 & Deux outils réels, ticket persisté, abstention observable.\\
+Exposer FastAPI, ajouter pytest et Docker & \MembreC & 07/12/2026 & Health et endpoint métier ; tests verts ; image construite.\\
+Évaluer 20 cas et analyser trois échecs ; documenter & Trinôme & 09/12/2026 & Résultats enregistrés, latence mesurée, reproduction depuis un clone.\\
+\bottomrule
+\end{tabularx}\par}
+{\small *Responsables et dates proposés, à confirmer selon la date de soutenance. Gel du code 48 heures avant celle-ci.}
+
+\textbf{Modification de périmètre demandée :} officialiser les deux sources retenues et le parcours suivi/réclamation ; limiter les réponses produit aux attributs disponibles. Pas de nouvelle extension en semaine 3.
+
+\textbf{Demande à l'enseignant :} valider ce périmètre et le rattrapage du L2, puis confirmer le calendrier et la date de gel.
+\section{Déclaration de l'équipe}
+\textbf{Déclaration à valider avant signature :} nous certifions, après relecture et confirmation des contributions individuelles, que ce compte rendu décrit l'état réel du projet. Aucune signature n'a été ajoutée automatiquement.
+\par\noindent\begin{tabularx}{\linewidth}{@{}LP{3cm}P{5cm}@{}}
+\toprule
+\textbf{Membre} & \textbf{Date} & \textbf{Signature manuscrite}\\
+\midrule
+\MembreA & & \\[7pt]
+\MembreB & & \\[7pt]
+\MembreC & & \\[7pt]
+\bottomrule
+\end{tabularx}\par
+\end{document}
